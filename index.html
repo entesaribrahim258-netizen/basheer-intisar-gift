@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b101e">
+<title>إلى بشير من انتصار ♡</title>
+<style>
+:root{--wine:#3b101e;--rose:#b85c76;--cream:#fff4ec;--gold:#e8c98a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:var(--cream);
+background:radial-gradient(ellipse at top,#7b3048 0,#421523 48%,#210b13 100%);
+overflow-x:hidden;text-align:center}
+main{width:min(92%,650px);margin:0 auto;padding:38px 0 55px;position:relative;z-index:2}
+.panel{background:rgba(255,244,236,.09);border:1px solid rgba(232,201,138,.38);
+border-radius:26px;padding:28px 22px;box-shadow:0 18px 55px #16060c80;backdrop-filter:blur(8px)}
+.eyebrow{color:var(--gold);letter-spacing:2px;font-size:13px}
+h1{font-size:clamp(30px,7vw,48px);margin:14px 0;color:#ffe6e4}
+h2{color:#ffd9df;font-size:25px}
+p{line-height:2;font-size:17px}
+button{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#f2c9c9,#d78da1);
+color:#451525;font-size:16px;font-weight:bold;cursor:pointer;margin:8px}
+input{width:min(100%,310px);padding:14px;border-radius:14px;border:1px solid #e8c98a;
+background:#fff8f4;color:#451525;text-align:center;font-size:17px;outline:none}
+.hidden{display:none}
+.heart{font-size:65px;animation:beat 1s infinite;display:inline-block}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.petal{position:fixed;top:-35px;z-index:1;pointer-events:none;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.1}}
+.bubble{display:inline-block;margin:6px;padding:9px 14px;border-radius:25px;
+background:#ffe5e9;color:#7a2942;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.note{border-top:1px solid #e8c98a66;margin-top:24px;padding-top:18px}
+.small{font-size:13px;color:#f2cbd2}
+a{color:#ffe0a8}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" id="intro">
+<div class="eyebrow">رسالة صغيرة من القلب</div>
+<h1>بشير... ❤️</h1>
+<p>قبل أن تدخل، هناك سر صغير خبأته لك امرأة تحبك أكثر مما تتخيل.</p>
+<div style="font-size:34px;margin:14px">🌹 ✨ 🌹</div>
+<button onclick="showPass()">اكتشف مفاجأتك ❤️</button>
+<div id="pass" class="hidden" style="margin-top:18px">
+<p>اكتب كلمة السر لتفتح رسالتك</p>
+<input id="password" type="password" placeholder="كلمة السر" autocomplete="off">
+<br><button onclick="unlock()">افتح رسالتي</button>
+<p id="error" class="small"></p>
+</div>
+</section>
+
+<section class="panel hidden" id="gift" style="margin-top:22px">
+<div class="eyebrow">بشير ♡ انتصار</div>
+<div class="heart">💗</div>
+<h2>إنت أغلى من الكلام</h2>
+<div><span class="bubble">بحبك</span><span class="bubble">يا بشير</span><span class="bubble">من قلبي</span></div>
+<p>يا بشير، يمكن ما عندي كلام يوصف مكانتك الحقيقية عندي، لكن عندي قلب مليان بيك، وكل ما يفكر في أجمل ما حدث له، يلقاك أول الحكاية وآخرها.</p>
+<p>أنت ما مجرد شخص بحبه؛ أنت بقيت جزءاً من تفاصيل أيامي، من دعواتي، ومن الأحلام البتمناها للمستقبل.</p>
+<p>أكتر حاجة عايزاك تعرفها إنك غالي عندي بصورة أكبر من كل الكلام الممكن أقولو. أتمنى أكون ليك السكينة والونس، زي ما وجودك بالنسبة لي طمأنينة وفرحة.</p>
+<p>ربنا يحفظك لي، ويكتب لينا الخير، ويبارك في حكايتنا ويجعل أيامنا الجاية أجمل.</p>
+<div class="note">
+<div class="heart">💞</div>
+<p><strong>لو عاد بي العمر ألف مرة، لتمنيت أن أجدك في كل مرة.</strong></p>
+<h2>أحبك يا بشير ❤️</h2>
+<p class="small">من قلب اختارك... انتصار</p>
+</div>
+<button onclick="playSong()">شغّل أغنيتنا 🎵</button>
+<div id="music" class="hidden" style="margin-top:14px">
+<p class="small">إذا لم يبدأ الصوت تلقائياً، اضغط تشغيل داخل المشغّل.</p>
+<iframe width="100%" height="190" style="border:0;border-radius:14px"
+src="https://www.youtube-nocookie.com/embed/VI7SjP81PSQ?autoplay=1"
+title="أغنيتنا" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</div>
+</section>
+<p class="small" style="margin-top:20px">صُنعت بكل الحب • بشير ♡ انتصار</p>
+</main>
+<script>
+function showPass(){document.getElementById('pass').classList.remove('hidden')}
+function unlock(){
+ const v=document.getElementById('password').value.trim();
+ if(v==='بحبك بشير'){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('gift').classList.remove('hidden');
+  for(let i=0;i<24;i++){
+   const e=document.createElement('div');e.className='petal';e.textContent=['🌹','🌸','💗','✨'][i%4];
+   e.style.left=Math.random()*100+'vw';e.style.animationDuration=(7+Math.random()*8)+'s';
+   e.style.animationDelay=(-Math.random()*12)+'s';e.style.fontSize=(15+Math.random()*17)+'px';document.body.appendChild(e);
+  }
+ }else{document.getElementById('error').textContent='الكلمة ما صحيحة، جرّب مرة تانية ❤️'}
+}
+function playSong(){document.getElementById('music').classList.remove('hidden')}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
